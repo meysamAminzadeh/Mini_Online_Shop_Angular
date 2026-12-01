@@ -1,3 +1,32 @@
-# Mini_Online_Shop_Angular
+# Mini Online Shop
 
-[Edit in StackBlitz next generation editor ⚡️](https://stackblitz.com/~/github.com/meysamAminzadeh/Mini_Online_Shop_Angular)
+A learning project to build a simple online shop
+using Angular and Java Spring Boot.
+
+## Features
+
+- Display products
+- Shopping cart
+- Customer registration
+- Guest checkout
+- Order placement
+
+## Technology Stack
+
+### Frontend
+- Angular
+- TypeScript
+
+### Backend
+- Java
+- Spring Boot
+- Gradle
+
+### Tools
+- Git
+- GitHub
+- StackBlitz
+
+## Project Status
+
+In Development
