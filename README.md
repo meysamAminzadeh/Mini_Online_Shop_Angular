@@ -1,20 +1,19 @@
 # Mini Online Shop
 
-A learning project to build a simple online shop
-using Angular and Java Spring Boot.
+A learning project for building a Mini Online Shop.
 
 ## Features
 
-- Display products
-- Shopping cart
-- Customer registration
-- Guest checkout
-- Order placement
+- Product Catalog
+- Shopping Cart
+- Guest Checkout
+- Customer Registration
+- Order Placement
 
 ## Technology Stack
 
 ### Frontend
-- Angular
+- Angular 21
 - TypeScript
 
 ### Backend
@@ -22,11 +21,13 @@ using Angular and Java Spring Boot.
 - Spring Boot
 - Gradle
 
-### Tools
+### Development
 - Git
 - GitHub
 - StackBlitz
+- VS Code
+- Eclipse
 
-## Project Status
+## Project Documentation
 
-In Development
+See [Architecture Specification](docs/architecture.md).
