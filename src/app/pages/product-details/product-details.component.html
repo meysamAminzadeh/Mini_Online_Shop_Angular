@@ -1,0 +1,104 @@
+
+<div class="product-details-page">
+
+    @if (product(); as item) {
+  
+      <div class="breadcrumb">
+        <a routerLink="/">Home</a>
+        <span>/</span>
+        <span>{{ item.category }}</span>
+        <span>/</span>
+        <span>{{ item.name }}</span>
+      </div>
+  
+      <div class="product-details-layout">
+  
+        <!-- Product Image -->
+        <div class="product-image-container">
+          <img
+            [src]="item.imageUrl"
+            [alt]="item.name"
+            class="product-image"
+          />
+        </div>
+  
+        <!-- Product Information -->
+        <div class="product-information">
+  
+          <span class="product-category">
+            {{ item.category }}
+          </span>
+  
+          <h1>{{ item.name }}</h1>
+  
+          <p class="product-description">
+            {{ item.description }}
+          </p>
+  
+          <div class="availability">
+            @if (item.available) {
+              <span class="available">In Stock</span>
+            } @else {
+              <span class="unavailable">Out of Stock</span>
+            }
+          </div>
+  
+          <div class="product-price">
+            €{{ item.price.toFixed(2) }}
+          </div>
+  
+          <div class="quantity-section">
+  
+            <span>Quantity</span>
+  
+            <div class="quantity-controls">
+  
+              <button
+                type="button"
+                (click)="decreaseQuantity()">
+                −
+              </button>
+  
+              <span>{{ quantity() }}</span>
+  
+              <button
+                type="button"
+                (click)="increaseQuantity()">
+                +
+              </button>
+  
+            </div>
+  
+          </div>
+  
+          <button
+            type="button"
+            class="add-to-cart-button"
+            [disabled]="!item.available"
+            (click)="addToCart()">
+  
+            Add to Cart
+  
+          </button>
+  
+          @if (addedToCart()) {
+            <p class="success-message">
+              Product added to your cart successfully!
+            </p>
+          }
+  
+        </div>
+  
+      </div>
+  
+    } @else {
+  
+      <div class="product-not-found">
+        <h2>Product Not Found</h2>
+        <a routerLink="/">Back to Home</a>
+      </div>
+  
+    }
+  
+  </div>
+  

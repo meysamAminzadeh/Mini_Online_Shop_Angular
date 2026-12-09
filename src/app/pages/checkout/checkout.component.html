@@ -1,0 +1,240 @@
+
+<div class="checkout-page">
+    <div class="checkout-header">
+      <a routerLink="/" class="back-link">← Continue Shopping</a>
+      <h1>Checkout</h1>
+      <p>Complete your order by providing your details.</p>
+    </div>
+  
+    @if (orderPlaced()) {
+      <section class="order-confirmation">
+
+        <div class="success-icon">
+          ✓
+        </div>
+    
+        <h1>Thank You for Your Order!</h1>
+    
+        <p class="success-description">
+          Your order has been placed successfully.
+        </p>
+    
+        @if (orderConfirmation(); as order) {
+    
+          <div class="order-number">
+            <span>Order Number</span>
+            <strong>{{ order.orderNumber }}</strong>
+          </div>
+    
+          <div class="confirmation-card">
+    
+            <h2>Customer Information</h2>
+    
+            <div class="confirmation-row">
+              <span>Customer Name</span>
+              <strong>{{ order.customerName }}</strong>
+            </div>
+    
+            <div class="confirmation-row">
+              <span>Email Address</span>
+              <strong>{{ order.email }}</strong>
+            </div>
+    
+            <div class="confirmation-row">
+              <span>Order Date</span>
+              <strong>{{ order.createdAt.toLocaleString() }}</strong>
+            </div>
+    
+            <hr>
+    
+            <h2>Order Items</h2>
+    
+            <div class="confirmation-items">
+    
+              @for (item of order.items; track item.productId) {
+                <div class="confirmation-item">
+    
+                  <div class="confirmation-product">
+                    <img [src]="item.imageUrl" [alt]="item.name">
+    
+                    <div>
+                      <strong>{{ item.name }}</strong>
+                      <span>Quantity: {{ item.quantity }}</span>
+                    </div>
+                  </div>
+    
+                  <strong>
+                    €{{ (item.price * item.quantity).toFixed(2) }}
+                  </strong>
+    
+                </div>
+              }
+    
+            </div>
+    
+            <hr>
+    
+            <div class="confirmation-total">
+              <span>Total Items</span>
+              <strong>{{ order.totalItems }}</strong>
+            </div>
+    
+            <div class="confirmation-total final-total">
+              <span>Total Amount</span>
+              <strong>€{{ order.totalPrice.toFixed(2) }}</strong>
+            </div>
+    
+          </div>
+        }
+    
+        <a routerLink="/" class="continue-shopping-button">
+          Continue Shopping
+        </a>
+    
+      </section>
+    
+    } @else if (cartItems().length === 0) {
+
+      <section class="empty-checkout">
+    
+        <div class="empty-cart-icon">
+          🛒
+        </div>
+    
+        <h1>Your Shopping Cart is Empty</h1>
+    
+        <p>
+          You need to add products to your cart before proceeding to checkout.
+        </p>
+    
+        <a routerLink="/" class="continue-shopping-button">
+          Browse Products
+        </a>
+    
+      </section>
+    
+    } @else {
+      <div class="checkout-layout">
+  
+        <section class="customer-form">
+          <h2>Customer Information</h2>
+          @if (validationErrors().length > 0) {
+            <div class="validation-errors">
+              <strong>Please correct the following errors:</strong>
+
+              <ul>
+                @for (error of validationErrors(); track error) {
+                  <li>{{ error }}</li>
+                }
+              </ul>
+            </div>
+          }
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <input id="firstName" type="text"
+                [value]="firstName()"
+                (input)="firstName.set($any($event.target).value)"
+                placeholder="Your first name">
+            </div>
+  
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input id="lastName" type="text"
+                [value]="lastName()"
+                (input)="lastName.set($any($event.target).value)"
+                placeholder="Your last name">
+            </div>
+  
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input id="email" type="email"
+                [value]="email()"
+                (input)="email.set($any($event.target).value)"
+                placeholder="name@example.com">
+            </div>
+  
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input id="phone" type="tel"
+                [value]="phone()"
+                (input)="phone.set($any($event.target).value)"
+                placeholder="+49 ...">
+            </div>
+  
+            <div class="form-group full-width">
+              <label for="street">Street</label>
+              <input id="street" type="text"
+                [value]="street()"
+                (input)="street.set($any($event.target).value)"
+                placeholder="Street name">
+            </div>
+  
+            <div class="form-group">
+              <label for="houseNumber">House Number</label>
+              <input id="houseNumber" type="text"
+                [value]="houseNumber()"
+                (input)="houseNumber.set($any($event.target).value)"
+                placeholder="e.g. 12a">
+            </div>
+  
+            <div class="form-group">
+              <label for="postalCode">Postal Code</label>
+              <input id="postalCode" type="text"
+                [value]="postalCode()"
+                (input)="postalCode.set($any($event.target).value)"
+                placeholder="e.g. 40210">
+            </div>
+  
+            <div class="form-group full-width">
+              <label for="city">City</label>
+              <input id="city" type="text"
+                [value]="city()"
+                (input)="city.set($any($event.target).value)"
+                placeholder="City">
+            </div>
+          </div>
+  
+          <button class="place-order-button"
+            type="button"
+            (click)="placeOrder()">
+            Place Order
+          </button>
+        </section>
+  
+        <aside class="order-summary">
+          <h2>Order Summary</h2>
+  
+          @for (item of cartItems(); track item.productId) {
+            <div class="summary-product">
+              <img [src]="item.imageUrl" [alt]="item.name">
+  
+              <div class="summary-product-info">
+                <strong>{{ item.name }}</strong>
+                <span>Quantity: {{ item.quantity }}</span>
+                <span>€{{ item.price.toFixed(2) }}</span>
+              </div>
+  
+              <strong>
+                €{{ (item.price * item.quantity).toFixed(2) }}
+              </strong>
+            </div>
+          }
+  
+          <div class="summary-divider"></div>
+  
+          <div class="summary-row">
+            <span>Total Items</span>
+            <span>{{ totalItems() }}</span>
+          </div>
+  
+          <div class="summary-row total-row">
+            <strong>Total</strong>
+            <strong>€{{ totalPrice().toFixed(2) }}</strong>
+          </div>
+        </aside>
+  
+      </div>
+    }
+  </div>
+  

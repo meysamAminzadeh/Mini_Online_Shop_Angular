@@ -1,21 +1,17 @@
-import { Component, signal } from '@angular/core';
+
 import { bootstrapApplication } from '@angular/platform-browser';
+import { provideRouter , withInMemoryScrolling } from '@angular/router';
+import { AppComponent } from './app/app.component';
+import { routes } from './app/app.routes';
+import './global_styles.css';
 
-@Component({
-  selector: 'app-root',
-  template: `
-    <h1>Welcome to {{ name }}!</h1>
-    <a target="_blank" href="https://angular.dev/overview">
-      Learn more about Angular
-    </a>
-    <button (click)="counter.set(counter() - 1)">--</button>
-    <span> Counter: {{ counter() }} </span>
-    <button (click)="counter.set(counter() + 1)">++</button>
-  `,
-})
-export class App {
-  name = 'Mini Online Shop';
-  counter = signal(0);
-}
-
-bootstrapApplication(App);
+bootstrapApplication(AppComponent, {
+  providers: [
+    provideRouter(
+      routes,
+      withInMemoryScrolling({
+        anchorScrolling: 'enabled'
+      })
+    )
+  ]
+}).catch(error => console.error(error));

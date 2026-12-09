@@ -1,0 +1,135 @@
+
+  <main>
+  
+    <section class="hero">
+      <div class="container hero-content">
+  
+        <div class="hero-text">
+          <span class="eyebrow">DISCOVER YOUR STYLE</span>
+  
+          <h1>
+            Simple choices.<br>
+            <span>Better living.</span>
+          </h1>
+  
+          <p>
+            Discover thoughtfully selected products
+            designed to make everyday life better.
+          </p>
+  
+          <a class="primary-button" href="#products">
+            Explore products
+            <span>→</span>
+          </a>
+        </div>
+  
+        <div class="hero-visual">
+          <img
+            src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=1000"
+            alt="Minimal modern interior"
+          >
+          <div class="hero-note">
+            <span>Curated for you</span>
+            <strong>Quality meets simplicity.</strong>
+          </div>
+        </div>
+  
+      </div>
+    </section>
+  
+    <section class="products-section" id="products">
+      <div class="container">
+  
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">OUR COLLECTION</span>
+            <h2>Featured products</h2>
+            <p>Find something you'll love.</p>
+          </div>
+  
+          <div class="product-search">
+            <span>⌕</span>
+            <input
+              type="search"
+              placeholder="Search products..."
+              (input)="onSearch($event)"
+            >
+          </div>
+        </div>
+  
+        <div class="category-list">
+          @for (category of categories; track category) {
+            <button
+              type="button"
+              class="category-button"
+              [class.selected]="selectedCategory() === category"
+              (click)="selectCategory(category)"
+            >
+              {{ category }}
+            </button>
+          }
+        </div>
+  
+        <div class="product-grid">
+          @for (product of filteredProducts(); track product.id) {
+            <article class="product-card">
+  
+              <div class="product-image">
+                <a [routerLink]="['/products', product.id]">
+                    <img [src]="product.imageUrl" [alt]="product.name">
+                </a>
+  
+                @if (product.badge) {
+                  <span class="product-badge">
+                    {{ product.badge }}
+                  </span>
+                }
+              </div>
+  
+              <div class="product-info">
+                <span class="product-category">
+                  {{ product.category }}
+                </span>
+  
+                <h3>
+                    <a [routerLink]="['/products', product.id]">
+                      {{ product.name }}
+                    </a>
+                </h3>
+                <p>{{ product.description }}</p>
+  
+                <div class="product-footer">
+                  <strong>€{{ product.price.toFixed(2) }}</strong>
+  
+                  <button
+                  type="button"
+                  class="add-button"
+                  (click)="addToCart(product)"
+                  [attr.aria-label]="'Add ' + product.name + ' to cart'"
+                >
+                  +
+                </button>
+                </div>
+              </div>
+  
+            </article>
+          } @empty {
+            <div class="empty-state">
+              <h3>No products found</h3>
+              <p>Try another search or category.</p>
+            </div>
+          }
+        </div>
+  
+      </div>
+    </section>
+  
+  </main>
+  
+  <footer class="site-footer" id="about">
+    <div class="container footer-content">
+      <span>© 2026 mini shop</span>
+      <span>Simple shopping. Better living.</span>
+    </div>
+  </footer>
+  

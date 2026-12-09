@@ -1,0 +1,111 @@
+
+<div class="cart-page">
+
+    <div class="page-header">
+      <h1>Shopping Cart</h1>
+      <p>Review your selected products before checkout.</p>
+    </div>
+  
+    <!-- Empty Cart -->
+    @if (cartItems().length === 0) {
+  
+      <div class="empty-cart">
+        <h2>Your cart is empty</h2>
+        <p>You haven't added any products yet.</p>
+        <a routerLink="/">Continue Shopping</a>
+      </div>
+  
+    } @else {
+  
+      <div class="cart-layout">
+  
+        <!-- Cart Items -->
+        <section class="cart-items-section">
+  
+          <h2>Cart Items ({{ totalItems() }})</h2>
+  
+          @for (item of cartItems(); track item.productId) {
+  
+            <div class="cart-item">
+  
+              <img
+                [src]="item.imageUrl"
+                [alt]="item.name"
+              />
+  
+              <div class="item-info">
+                <h3>{{ item.name }}</h3>
+                <p>€{{ item.price.toFixed(2) }}</p>
+              </div>
+  
+              <div class="item-quantity">
+
+              <span>Quantity:</span>
+              
+              <button
+                type="button"
+                class="quantity-button"
+                (click)="decreaseQuantity(item.productId)">
+                −
+              </button>
+
+              <span class="quantity-value">
+                {{ item.quantity }}
+              </span>
+
+              <button
+                type="button"
+                class="quantity-button"
+                (click)="increaseQuantity(item.productId)">
+                +
+              </button>
+              
+              </div>
+  
+              <div class="item-total">
+                €{{ (item.price * item.quantity).toFixed(2) }}
+              </div>
+  
+            </div>
+  
+          }
+  
+        </section>
+  
+        <!-- Order Summary -->
+        <aside class="order-summary">
+  
+          <h2>Order Summary</h2>
+  
+          <div class="summary-row">
+            <span>Total Items</span>
+            <span>{{ totalItems() }}</span>
+          </div>
+  
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span>€{{ totalPrice().toFixed(2) }}</span>
+          </div>
+  
+          <div class="summary-divider"></div>
+  
+          <div class="summary-row total-row">
+            <strong>Total</strong>
+            <strong>€{{ totalPrice().toFixed(2) }}</strong>
+          </div>
+  
+          <button 
+            class="checkout-button" 
+            type="button"
+            routerLink="/checkout">
+              Proceed to Checkout
+          </button>
+  
+        </aside>
+  
+      </div>
+  
+    }
+  
+  </div>
+  

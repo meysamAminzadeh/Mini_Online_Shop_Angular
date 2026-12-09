@@ -1,0 +1,39 @@
+
+<header class="site-header">
+    <div class="container header-content">
+  
+      <a class="brand" routerLink="/">
+        <span class="brand-mark">M</span>
+        <span>mini<span class="brand-light">shop</span></span>
+      </a>
+  
+      <nav class="main-nav">
+        <a
+          routerLink="/"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          Home
+        </a>
+  
+        <a routerLink="/" fragment="products">Products</a>
+        <a routerLink="/" fragment="about">About</a>
+  
+        <a routerLink="/register" routerLinkActive="active">
+          Register
+        </a>
+      </nav>
+  
+      <button
+        class="cart-button"
+        type="button"
+        routerLink="/cart"
+      >
+        <span class="cart-icon">🛒</span>
+        <span>Cart</span>
+        <span class="cart-count">{{ cartService.totalItems() }}</span>
+      </button>
+  
+    </div>
+  </header>
+  
