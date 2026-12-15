@@ -27,6 +27,21 @@ export class ProductDetailsComponent {
     return this.products().find(item => item.id === id);
   });
 
+  constructor() {
+    this.productService.getProducts().subscribe({
+      next: (products) => {
+        this.products.set(
+          products.filter(product => product.active)
+        );
+  
+        console.log('Products loaded:', products);
+      },
+      error: (error) => {
+        console.error('Error loading products:', error);
+      }
+    });
+  }
+
   addToCart(): void {
     const product = this.product();
 
