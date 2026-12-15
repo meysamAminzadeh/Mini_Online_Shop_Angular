@@ -1,0 +1,42 @@
+
+[
+    {
+      "id": 1,
+      "name": "Wireless Headphones",
+      "description": "Premium wireless headphones with noise cancellation",
+      "price": 89.99,
+      "category": "Technology",
+      "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700",
+      "badge": "Popular",
+      "active": true
+    },
+    {
+      "id": 2,
+      "name": "Mechanical Keyboard",
+      "description": "Mechanical keyboard with tactile switches",
+      "price": 119.90,
+      "category": "Technology",
+      "imageUrl": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=700",
+      "badge": "New",
+      "active": true
+    },
+    {
+      "id": 3,
+      "name": "Modern Desk Chair",
+      "description": "Ergonomic office chair for everyday work",
+      "price": 249.00,
+      "category": "Home",
+      "imageUrl": "https://images.unsplash.com/photo-1505843490701-5be5d1b3e8c9?w=700",
+      "active": true
+    },
+    {
+      "id": 4,
+      "name": "Leather Wallet",
+      "description": "Minimalist leather wallet for everyday use",
+      "price": 39.90,
+      "category": "Accessories",
+      "imageUrl": "https://images.unsplash.com/photo-1627123424574-724758594e93?w=700",
+      "active": true
+    }
+  ]
+  

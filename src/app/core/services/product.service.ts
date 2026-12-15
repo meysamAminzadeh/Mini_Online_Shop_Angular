@@ -8,8 +8,9 @@ export interface Product {
   name: string;
   description: string;
   price: number;
-  category: 'TECHNOLOGY' | 'HOME' | 'ACCESSORIES';
+  category: string;
   imageUrl: string;
+  badge?: string;
   active: boolean;
 }
 
@@ -18,11 +19,11 @@ export interface Product {
 })
 export class ProductService {
 
-  private readonly apiUrl = 'http://localhost:8080/api/products';
+  private readonly dataUrl = '/products.json';
 
   constructor(private http: HttpClient) {}
 
   getProducts(): Observable<Product[]> {
-    return this.http.get<Product[]>(this.apiUrl);
+    return this.http.get<Product[]>(this.dataUrl);
   }
 }
