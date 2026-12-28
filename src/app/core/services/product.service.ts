@@ -19,11 +19,11 @@ export interface Product {
 })
 export class ProductService {
 
-  private readonly dataUrl = '/products.json';
+  private readonly apiUrl = 'http://localhost:8080/api/products';
 
   constructor(private http: HttpClient) {}
 
   getProducts(): Observable<Product[]> {
-    return this.http.get<Product[]>(this.dataUrl);
+    return this.http.get<Product[]>(this.apiUrl);
   }
 }
