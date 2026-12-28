@@ -58,7 +58,7 @@ export class CheckoutComponent {
   
     // Email
     const email = this.email().trim();
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const emailPattern = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$/;
   
     if (!email) {
       errors.push('Email Address is required.');

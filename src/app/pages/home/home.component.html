@@ -47,15 +47,17 @@
             <p>Find something you'll love.</p>
           </div>
   
-          <div class="product-search">
-            <span>⌕</span>
-            <input
-              type="search"
-              placeholder="Search products..."
-              (input)="onSearch($event)"
-            >
+            <div class="product-search">
+              <label for="product-search">Search products</label>
+              <span aria-hidden="true">⌕</span>
+              <input
+                  id="product-search"
+                  type="search"
+                  placeholder="Search products..."
+                  (input)="onSearch($event)"
+              >
+           </div>
           </div>
-        </div>
   
         <div class="category-list">
           @for (category of categories; track category) {
